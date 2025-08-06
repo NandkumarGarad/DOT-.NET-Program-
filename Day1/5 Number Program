@@ -1,0 +1,141 @@
+using System;
+namespace Number_Programming 
+{
+    class NumberProgram 
+    {
+         // progrma 1 : Prime Number
+        public static void IsPrime(int  n){
+            int end = n/2;
+            for (int i=2 ; i<= end ; i++ )
+            {
+                if(n%i==0){
+                    Console.WriteLine(n+ " is Not a Prime Number.");
+                    return ;
+                }
+            }
+                Console.WriteLine(n+ " is Prime Number.");
+        }
+        
+        // Program 2 : Fibonacci Seriecs 
+        
+        public static void FibonacciSerices(int num){
+            int a = 0 , b = 1 , c;
+            while(num-->0){
+                c= a+b;
+                Console.Write(a+", ");
+                a=b;
+                b=c;
+            }
+        }
+        
+        //Reverce Number Funcation 
+        public static int ReverceNumber(int num){
+              int rev = 0 ;
+              while(num!=0){
+                    rev = (rev*10)+num%10;
+                  //  Console.WriteLine(rev);
+                    num/=10;
+              }
+              return rev;
+        }
+        
+        // Power Fucntion 
+        public static int IsPower(int baseNum , int raise){
+            int pow =1;
+            for(int i=1 ; i<=raise ; i++){
+                pow*=baseNum;
+            }
+            return pow;
+        }
+        
+        // Count Of Digit of A Given Number
+        public static int CountOfDigit(int num){
+            int count=0;
+            while(num!=0)
+            {
+                count++;
+                num/=10;
+            }
+            return count;
+        }
+        // Check Armstromg Number
+       public static int isArmStrong(int num){
+            int ct = CountOfDigit(num);
+            int sum = 0 ;
+            while(num!=0){
+                sum+=IsPower(num%10,ct);
+                num/=10;
+            }
+            return sum;
+       }
+        
+        // this is Main our  Function 
+        public static void Main(string [] args){  
+            while(true){
+                Console.Write("\n\n============Program List=============\n\n");
+                Console.WriteLine("1. Chack Prime Number.");
+                Console.WriteLine("2. Fibonacci Serise.");
+                Console.WriteLine("3. Chack Armstrong Number.");
+                Console.WriteLine("4. Chack Palindrome Number.");
+                Console.WriteLine("5. Chack Reverce Number.");
+                Console.WriteLine("6. Exit");
+                Console.Write("\n\nEnter Your Choies :  ");
+                 int ch = Convert.ToInt32(Console.ReadLine());
+                 switch(ch){
+                     case 1: { 
+                       Console.Write("Enter the Number :  ");
+                       int num = int.Parse(Console.ReadLine());
+                       IsPrime(num);
+                       break;
+                     }
+                     
+                     case 2 : {
+                      Console.Write("Enter the Number :  ");
+                       int num = int.Parse(Console.ReadLine());
+                      Console.Write("Fibonacci Series :  ");
+                       FibonacciSerices(num);
+                       break;
+                     }
+                     
+                       case 3 : {
+                      Console.Write("Enter the Number :  ");
+                       int num = int.Parse(Console.ReadLine());
+                        if(isArmStrong(num) == num){
+                            Console.Write(num+ " is ArmStrong Number."); 
+                       }else{
+                            Console.Write(num+ " is Not a ArmStrong Number."); 
+                       }                    
+                       break;
+                     }
+                     
+                      case 4 : {
+                      Console.Write("Enter the Number :  ");
+                       int num = int.Parse(Console.ReadLine());
+                       if(ReverceNumber(num) == num){
+                            Console.Write(num+ " is Palindrome Number."); 
+                       }else{
+                            Console.Write(num+ " is Not a Palindrome Number."); 
+                       }
+                       break;
+                     }
+                      case 5 : {
+                      Console.Write("Enter the Number :  ");
+                       int num = int.Parse(Console.ReadLine());
+                      Console.Write("Reverce Number is :  "+ReverceNumber(num));     
+                       break;
+                     }
+                      case 6: { 
+                         return ;
+                     }
+                     
+                     
+                     default :{
+                            Console.WriteLine("Please Enter the correct choices.");    
+                            break;                    
+                     }      
+                 }
+            }
+   
+        }
+    }
+}
